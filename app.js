@@ -96,18 +96,18 @@ function calcDuty() {
 
   if (courtType === 'civil') {
     norm = 'ст. 333.19 НК РФ';
-    if (amount <= 20000)       duty = Math.max(400, amount * 0.04);
-    else if (amount <= 100000) duty = 800 + (amount - 20000) * 0.03;
-    else if (amount <= 200000) duty = 3200 + (amount - 100000) * 0.02;
-    else if (amount <= 1000000)duty = 5200 + (amount - 200000) * 0.01;
-    else                       duty = Math.min(60000, 13200 + (amount - 1000000) * 0.005);
+    if (amount <= 20000)        duty = Math.max(400, amount * 0.04);
+    else if (amount <= 100000)  duty = 800 + (amount - 20000) * 0.03;
+    else if (amount <= 200000)  duty = 3200 + (amount - 100000) * 0.02;
+    else if (amount <= 1000000) duty = 5200 + (amount - 200000) * 0.01;
+    else                        duty = Math.min(60000, 13200 + (amount - 1000000) * 0.005);
   } else {
-    norm = 'ст. 333.21 НК РФ';
-    if (amount <= 100000)      duty = Math.max(2000, amount * 0.04);
-    else if (amount <= 200000) duty = 4000 + (amount - 100000) * 0.03;
-    else if (amount <= 1000000)duty = 7000 + (amount - 200000) * 0.02;
-    else if (amount <= 2000000)duty = 23000 + (amount - 1000000) * 0.01;
-    else                       duty = Math.min(200000, 33000 + (amount - 2000000) * 0.005);
+    norm = 'ст. 333.21 НК РФ (ред. ФЗ №259-ФЗ от 08.08.2024)';
+    if (amount <= 100000)       duty = Math.max(10000, amount * 0.04);
+    else if (amount <= 300000)  duty = 10000 + (amount - 100000) * 0.03;
+    else if (amount <= 700000)  duty = 16000 + (amount - 300000) * 0.02;
+    else if (amount <= 2000000) duty = 24000 + (amount - 700000) * 0.01;
+    else                        duty = Math.min(900000, 37000 + (amount - 2000000) * 0.005);
   }
 
   duty = Math.round(duty * 100) / 100;
