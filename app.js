@@ -396,6 +396,20 @@ function showResult(id, text) {
   if (el) {
     el.textContent = text;
     el.classList.remove('hidden');
+
+    // Добавляем дисклеймер только после результата анализа документа
+    if (id === 'doc-result') {
+      let disclaimer = document.getElementById('doc-disclaimer');
+      if (!disclaimer) {
+        disclaimer = document.createElement('div');
+        disclaimer.id = 'doc-disclaimer';
+        disclaimer.className = 'disclaimer-box';
+        disclaimer.innerHTML = '🔍 <b>ИИ закончил проверку!</b> Помните, что нейросеть — это отличный цифровой помощник, который видит скрытые детали, но она не является дипломированным юристом. Все подсказки даны для справки. Чтобы спать спокойно и защитить свои права на 100%, покажите этот отчёт профессиональному адвокату или юристу.';
+        el.parentNode.insertBefore(disclaimer, el.nextSibling);
+      }
+      disclaimer.classList.remove('hidden');
+    }
+
     el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   if (tg) tg.HapticFeedback.notificationOccurred('success');
