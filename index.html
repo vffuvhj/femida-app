@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Фемида — ИИ Юрист</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ЭКРАН СОГЛАСИЯ -->
+<div id="screen-consent" class="screen active">
+  <div class="consent-bg">
+    <div class="scales-icon">⚖️</div>
+    <h1 class="brand-title">Фемида</h1>
+    <p class="brand-sub">ИИ Юридический Ассистент</p>
+    <div class="consent-card">
+      <h2>Пользовательское соглашение</h2>
+      <div class="consent-scroll">
+        <div class="consent-item">
+          <span class="consent-icon">📋</span>
+          <div>
+            <b>Информационный характер</b>
+            <p>Все ответы, документы и рекомендации носят исключительно информационный характер.</p>
+          </div>
+        </div>
+        <div class="consent-item">
+          <span class="consent-icon">⚖️</span>
+          <div>
+            <b>Не является юридической консультацией</b>
+            <p>Ответы не являются официальной квалифицированной юридической помощью или адвокатской консультацией.</p>
+          </div>
+        </div>
+        <div class="consent-item">
+          <span class="consent-icon">🤖</span>
+          <div>
+            <b>Риски ИИ-галлюцинаций</b>
+            <p>ИИ может допускать ошибки. Пользователь обязан самостоятельно перепроверять информацию.</p>
+          </div>
+        </div>
+        <div class="consent-item">
+          <span class="consent-icon">🛡️</span>
+          <div>
+            <b>Отказ от ответственности</b>
+            <p>Разработчик не несёт ответственности за убытки, возникшие в результате использования сервиса.</p>
+          </div>
+        </div>
+        <div class="consent-item">
+          <span class="consent-icon">🔒</span>
+          <div>
+            <b>Персональные данные (ФЗ-152)</b>
+            <p>Сервис автоматически маскирует ПДн. Не загружайте паспортные данные и коммерческую тайну.</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary btn-glow" onclick="acceptConsent()">✅ Принять и начать</button>
+      <button class="btn-ghost" onclick="declineConsent()">Отказаться</button>
+    </div>
+  </div>
+</div>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<div id="screen-main" class="screen">
+  <div class="header">
+    <div class="header-left">
+      <span class="header-icon">⚖️</span>
+      <div>
+        <div class="header-title">Фемида</div>
+        <div class="header-sub">ИИ Юрист • 2026</div>
+      </div>
+    </div>
+    <div class="header-badge">🟢 Онлайн</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val">21%</div>
+      <div class="stat-label">Ставка ЦБ</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">22 440₽</div>
+      <div class="stat-label">МРОТ 2025</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">2026</div>
+      <div class="stat-label">База законов</div>
+    </div>
+  </div>
+
+  <div class="section-title">Выберите раздел</div>
+
+  <div class="menu-grid">
+    <div class="menu-card" onclick="showScreen('screen-doc')">
+      <div class="menu-icon">📄</div>
+      <div class="menu-label">Анализ документов</div>
+      <div class="menu-desc">5 блоков проверки</div>
+    </div>
+    <div class="menu-card" onclick="showScreen('screen-compose')">
+      <div class="menu-icon">✍️</div>
+      <div class="menu-label">Составить документ</div>
+      <div class="menu-desc">Иски, договоры, претензии</div>
+    </div>
+    <div class="menu-card" onclick="showScreen('screen-calc')">
+      <div class="menu-icon">💰</div>
+      <div class="menu-label">Калькулятор</div>
+      <div class="menu-desc">Госпошлины и неустойки</div>
+    </div>
+    <div class="menu-card" onclick="showScreen('screen-deadline')">
+      <div class="menu-icon">📅</div>
+      <div class="menu-label">Сроки</div>
+      <div class="menu-desc">Исковая давность</div>
+    </div>
+    <div class="menu-card" onclick="showScreen('screen-strategy')">
+      <div class="menu-icon">🎯</div>
+      <div class="menu-label">Стратегия</div>
+      <div class="menu-desc">3 сценария решения</div>
+    </div>
+    <div class="menu-card" onclick="showScreen('screen-contractor')">
+      <div class="menu-icon">🏢</div>
+      <div class="menu-label">Проверка ИНН</div>
+      <div class="menu-desc">KYC контрагента</div>
+    </div>
+    <div class="menu-card" onclick="showScreen('screen-court')">
+      <div class="menu-icon">⚖️</div>
+      <div class="menu-label">Суд</div>
+      <div class="menu-desc">Имитация процесса</div>
+    </div>
+    <div class="menu-card" onclick="showScreen('screen-laws')">
+      <div class="menu-icon">📖</div>
+      <div class="menu-label">Кодексы РФ</div>
+      <div class="menu-desc">ГК, ТК, УК и другие</div>
+    </div>
+  </div>
+
+  <div class="privacy-note">
+    🔒 Персональные данные автоматически маскируются (ФЗ-152)
+  </div>
+</div>
+
+<!-- АНАЛИЗ ДОКУМЕНТОВ -->
+<div id="screen-doc" class="screen">
+  <div class="nav-bar">
+    <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+    <span class="nav-title">📄 Анализ документа</span>
+  </div>
+
+  <div class="content-area">
+    <div class="input-card">
+      <label class="input-label">Вставьте текст документа</label>
+      <textarea id="doc-text" class="textarea-main" placeholder="Вставьте текст договора, претензии или любого юридического документа..."></textarea>
+      <div class="char-count" id="doc-char-count">0 символов</div>
+    </div>
+
+    <div class="section-title">Выберите блок анализа</div>
+    <div class="analysis-blocks">
+      <button class="block-btn" onclick="analyzeDoc('summary')">
+        <span>📋</span> Краткая справка
+      </button>
+      <button class="block-btn" onclick="analyzeDoc('errors')">
+        <span>🔧</span> Технические ошибки
+      </button>
+      <button class="block-btn" onclick="analyzeDoc('compliance')">
+        <span>⚖️</span> Нормативные нарушения
+      </button>
+      <button class="block-btn" onclick="analyzeDoc('risks')">
+        <span>🎯</span> Скрытые риски
+      </button>
+      <button class="block-btn" onclick="analyzeDoc('proposals')">
+        <span>💡</span> Рекомендации
+      </button>
+      <button class="block-btn block-btn-full" onclick="analyzeDoc('full')">
+        <span>📄</span> Полный анализ (все блоки)
+      </button>
+    </div>
+
+    <div id="doc-result" class="result-card hidden"></div>
+
+    <div class="disclaimer-box">
+      🔍 <b>ИИ закончил проверку!</b> Помните, что нейросеть — это отличный цифровой помощник, который видит скрытые детали, но она не является дипломированным юристом. Все подсказки даны для справки. Чтобы спать спокойно и защитить свои права на 100%, покажите этот отчёт профессиональному адвокату или юристу.
+    </div>
+  </div>
+</div>
+
+<!-- КАЛЬКУЛЯТОР -->
+<div id="screen-calc" class="screen">
+  <div class="nav-bar">
+    <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+    <span class="nav-title">💰 Калькулятор</span>
+  </div>
+  <div class="content-area">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('duty')">Госпошлина</button>
+      <button class="tab" onclick="switchTab('penalty')">Неустойка 395 ГК</button>
+      <button class="tab" onclick="switchTab('contract-penalty')">Договорная</button>
+    </div>
+
+    <!-- Госпошлина -->
+    <div id="tab-duty" class="tab-content active">
+      <div class="input-card">
+        <label class="input-label">Сумма иска (₽)</label>
+        <input type="number" id="duty-amount" class="input-main" placeholder="500000">
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="court-type" value="civil" checked> Суд общей юрисдикции
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="court-type" value="arb"> Арбитражный суд
+          </label>
+        </div>
+        <button class="btn-primary" onclick="calcDuty()">Рассчитать</button>
+      </div>
+      <div id="duty-result" class="result-card hidden"></div>
+    </div>
+
+    <!-- Неустойка 395 -->
+    <div id="tab-penalty" class="tab-content">
+      <div class="input-card">
+        <label class="input-label">Сумма долга (₽)</label>
+        <input type="number" id="pen-debt" class="input-main" placeholder="300000">
+        <label class="input-label">Дата начала</label>
+        <input type="date" id="pen-start" class="input-main">
+        <label class="input-label">Дата окончания</label>
+        <input type="date" id="pen-end" class="input-main">
+        <div class="rate-info">Ключевая ставка ЦБ: <b>21%</b> (актуально 2025-2026)</div>
+        <button class="btn-primary" onclick="calcPenalty()">Рассчитать</button>
+      </div>
+      <div id="penalty-result" class="result-card hidden"></div>
+    </div>
+
+    <!-- Договорная неустойка -->
+    <div id="tab-contract-penalty" class="tab-content">
+      <div class="input-card">
+        <label class="input-label">Сумма долга (₽)</label>
+        <input type="number" id="cp-debt" class="input-main" placeholder="500000">
+        <label class="input-label">Ставка неустойки (% в день)</label>
+        <input type="number" id="cp-rate" class="input-main" placeholder="0.1" step="0.01">
+        <label class="input-label">Количество дней</label>
+        <input type="number" id="cp-days" class="input-main" placeholder="90">
+        <button class="btn-primary" onclick="calcContractPenalty()">Рассчитать</button>
+      </div>
+      <div id="cp-result" class="result-card hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- СРОКИ -->
+<div id="screen-deadline" class="screen">
+  <div class="nav-bar">
+    <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+    <span class="nav-title">📅 Расчёт сроков</span>
+  </div>
+  <div class="content-area">
+    <div class="tabs">
+      <button class="tab active" onclick="switchDeadlineTab('limitation')">Исковая давность</button>
+      <button class="tab" onclick="switchDeadlineTab('appeal')">Обжалование</button>
+      <button class="tab" onclick="switchDeadlineTab('claim')">Претензия</button>
+    </div>
+
+    <div id="dtab-limitation" class="tab-content active">
+      <div class="input-card">
+        <label class="input-label">Дата нарушения права</label>
+        <input type="date" id="lim-date" class="input-main">
+        <div class="info-box">📌 Общий срок исковой давности — 3 года (ст. 196 ГК РФ)</div>
+        <button class="btn-primary" onclick="calcLimitation()">Рассчитать</button>
+      </div>
+      <div id="lim-result" class="result-card hidden"></div>
+    </div>
+
+    <div id="dtab-appeal" class="tab-content">
+      <div class="input-card">
+        <label class="input-label">Дата решения суда</label>
+        <input type="date" id="appeal-date" class="input-main">
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="appeal-type" value="civil" checked> ГПК (гражданский)</label>
+          <label class="radio-label"><input type="radio" name="appeal-type" value="arb"> АПК (арбитражный)</label>
+          <label class="radio-label"><input type="radio" name="appeal-type" value="criminal"> УПК (уголовный)</label>
+        </div>
+        <button class="btn-primary" onclick="calcAppeal()">Рассчитать</button>
+      </div>
+      <div id="appeal-result" class="result-card hidden"></div>
+    </div>
+
+    <div id="dtab-claim" class="tab-content">
+      <div class="input-card">
+        <label class="input-label">Дата отправки претензии</label>
+        <input type="date" id="claim-date" class="input-main">
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="claim-type" value="general" checked> Общая (30 дней)</label>
+          <label class="radio-label"><input type="radio" name="claim-type" value="consumer"> Потребительская (10 дней)</label>
+          <label class="radio-label"><input type="radio" name="claim-type" value="transport"> Транспортная (30 дней)</label>
+        </div>
+        <button class="btn-primary" onclick="calcClaim()">Рассчитать</button>
+      </div>
+      <div id="claim-result" class="result-card hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- СОСТАВИТЬ ДОКУМЕНТ -->
+<div id="screen-compose" class="screen">
+  <div class="nav-bar">
+    <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+    <span class="nav-title">✍️ Составить документ</span>
+  </div>
+  <div class="content-area">
+    <div class="doc-types-grid">
+      <div class="doc-type-card" onclick="selectDocType('Исковое заявление в суд')">📝 Исковое заявление</div>
+      <div class="doc-type-card" onclick="selectDocType('Договор купли-продажи')">🛒 Договор купли-продажи</div>
+      <div class="doc-type-card" onclick="selectDocType('Договор аренды недвижимости')">🏠 Договор аренды</div>
+      <div class="doc-type-card" onclick="selectDocType('Трудовой договор')">💼 Трудовой договор</div>
+      <div class="doc-type-card" onclick="selectDocType('Претензионное письмо')">📬 Претензия</div>
+      <div class="doc-type-card" onclick="selectDocType('Апелляционная жалоба')">⚖️ Апелляционная жалоба</div>
+      <div class="doc-type-card" onclick="selectDocType('Жалоба в прокуратуру')">🏛️ Жалоба в прокуратуру</div>
+      <div class="doc-type-card" onclick="selectDocType('Доверенность')">📜 Доверенность</div>
+    </div>
+    <div id="compose-form" class="hidden">
+      <div class="input-card">
+        <label class="input-label" id="compose-type-label">Тип документа</label>
+        <textarea id="compose-details" class="textarea-main" placeholder="Опишите детали: стороны, условия, суммы, сроки..."></textarea>
+        <button class="btn-primary" onclick="sendToBot('compose')">✍️ Составить через бот</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СТРАТЕГИЯ -->
+<div id="screen-strategy" class="screen">
+  <div class="nav-bar">
+    <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+    <span class="nav-title">🎯 Правовая стратегия</span>
+  </div>
+  <div class="content-area">
+    <div class="input-card">
+      <label class="input-label">Опишите вашу проблему</label>
+      <textarea id="strategy-text" class="textarea-main" placeholder="Например: контрагент не выплатил долг по договору поставки на сумму 500 000 руб..."></textarea>
+      <div class="strategy-options">
+        <div class="strategy-option" onclick="selectStrategy('peace')">
+          <div class="strategy-icon">🕊️</div>
+          <div class="strategy-name">Мирная</div>
+          <div class="strategy-desc">Претензия, медиация</div>
+        </div>
+        <div class="strategy-option" onclick="selectStrategy('aggressive')">
+          <div class="strategy-icon">⚔️</div>
+          <div class="strategy-name">Судебная</div>
+          <div class="strategy-desc">Иск + меры</div>
+        </div>
+        <div class="strategy-option" onclick="selectStrategy('admin')">
+          <div class="strategy-icon">🏛️</div>
+          <div class="strategy-name">Административная</div>
+          <div class="strategy-desc">Прокуратура, ФАС</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="sendToBot('strategy')">🎯 Разработать стратегию</button>
+    </div>
+  </div>
+</div>
+
+<!-- ПРОВЕРКА ИНН -->
+<div id="screen-contractor" class="screen">
+  <div class="nav-bar">
+    <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+    <span class="nav-title">🏢 Проверка контрагента</span>
+  </div>
+  <div class="content-area">
+    <div class="input-card">
+      <label class="input-label">ИНН организации или ИП</label>
+      <input type="text" id="inn-input" class="input-main" placeholder="1234567890" maxlength="12">
+      <div class="info-box">📌 Введите 10 цифр (юрлицо) или 12 цифр (ИП)</div>
+      <button class="btn-primary" onclick="sendToBot('contractor')">🔍 Проверить</button>
+    </div>
+    <div class="sources-card">
+      <div class="sources-title">📌 Официальные источники</div>
+      <a href="https://egrul.nalog.ru" target="_blank" class="source-link">🏛️ ФНС — ЕГРЮЛ/ЕГРИП</a>
+      <a href="https://kad.arbitr.ru" target="_blank" class="source-link">⚖️ Картотека арбитражных дел</a>
+      <a href="https://bankrot.fedresurs.ru" target="_blank" class="source-link">💼 Реестр банкротов</a>
+      <a href="https://fssp.gov.ru/iss/ip/" target="_blank" class="source-link">🔒 ФССП — исполнительные производства</a>
+    </div>
+  </div>
+</div>
+
+<!-- СУД -->
+<div id="screen-court" class="screen">
+  <div class="nav-bar">
+    <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+    <span class="nav-title">⚖️ Имитация суда</span>
+  </div>
+  <div class="content-area">
+    <div class="section-title">Выберите роль</div>
+    <div class="roles-grid">
+      <div class="role-card" onclick="selectRole('judge')"><span>👨‍⚖️</span> Судья</div>
+      <div class="role-card" onclick="selectRole('prosecutor')"><span>👮</span> Прокурор</div>
+      <div class="role-card" onclick="selectRole('lawyer')"><span>🧑‍💼</span> Адвокат</div>
+      <div class="role-card" onclick="selectRole('plaintiff')"><span>🙋</span> Истец</div>
+      <div class="role-card" onclick="selectRole('defendant')"><span>🙍</span> Ответчик</div>
+      <div class="role-card" onclick="selectRole('witness')"><span>👥</span> Свидетель</div>
+      <div class="role-card" onclick="selectRole('expert')"><span>🔬</span> Эксперт</div>
+    </div>
+    <div id="court-form" class="hidden">
+      <div class="input-card">
+        <label class="input-label">Опишите суть дела</label>
+        <textarea id="court-case" class="textarea-main" placeholder="Опишите фабулу дела..."></textarea>
+        <button class="btn-primary" onclick="sendToBot('court')">⚖️ Начать заседание</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- КОДЕКСЫ -->
+<div id="screen-laws" class="screen">
+  <div class="nav-bar">
+    <button class="back-btn" onclick="showScreen('screen-main')">← Назад</button>
+    <span class="nav-title">📖 Кодексы РФ</span>
+  </div>
+  <div class="content-area">
+    <div class="laws-grid">
+      <div class="law-card" onclick="selectLaw('ГК РФ', 'law_gk')">⚖️ ГК РФ</div>
+      <div class="law-card" onclick="selectLaw('ТК РФ', 'law_tk')">👷 ТК РФ</div>
+      <div class="law-card" onclick="selectLaw('УК РФ', 'law_uk')">🔒 УК РФ</div>
+      <div class="law-card" onclick="selectLaw('УПК РФ', 'law_upk')">📋 УПК РФ</div>
+      <div class="law-card" onclick="selectLaw('ГПК РФ', 'law_gpk')">📝 ГПК РФ</div>
+      <div class="law-card" onclick="selectLaw('АПК РФ', 'law_apk')">🏛️ АПК РФ</div>
+      <div class="law-card" onclick="selectLaw('СК РФ', 'law_sk')">👨‍👩‍👧 СК РФ</div>
+      <div class="law-card" onclick="selectLaw('ЖК РФ', 'law_zhk')">🏠 ЖК РФ</div>
+      <div class="law-card" onclick="selectLaw('НК РФ', 'law_nk')">💼 НК РФ</div>
+      <div class="law-card" onclick="selectLaw('КоАП РФ', 'law_koap')">🌍 КоАП</div>
+    </div>
+    <div id="law-search-form" class="hidden">
+      <div class="input-card">
+        <label class="input-label" id="law-name-label">Поиск в кодексе</label>
+        <input type="text" id="law-query" class="input-main" placeholder="Например: расторжение договора">
+        <button class="btn-primary" onclick="sendToBot('laws')">🔍 Найти</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ЛОАДЕР -->
+<div id="loader" class="loader hidden">
+  <div class="loader-inner">
+    <div class="loader-scales">⚖️</div>
+    <div class="loader-text">Анализирую...</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
